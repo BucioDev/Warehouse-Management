@@ -33,6 +33,7 @@ export default function InventoryPage(){
     }
 
     const handleUpdateProduct = async (productData: ProductFormData) => {
+        console.log("Update function executed on product page");
         await updateProduct(productData);
     }
 

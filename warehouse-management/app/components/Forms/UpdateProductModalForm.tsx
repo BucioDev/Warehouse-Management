@@ -47,6 +47,7 @@ const handleChange = (e:ChangeEvent<HTMLInputElement>) => {
 
 const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    console.log("Update function executed on the modal");
     onCreate(formData);
     onClose();
 }

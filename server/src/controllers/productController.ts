@@ -40,6 +40,7 @@ export const createProduct = async (req: Request, res: Response):Promise<void> =
 }
 
 export const updateProduct = async (req: Request, res: Response):Promise<void> => {
+    console.log("Update function executed on backend");
     try{
         const {id, name, price, stock } = req.body;
         const product = await prisma.products.update({
