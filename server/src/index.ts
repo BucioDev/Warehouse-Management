@@ -26,7 +26,10 @@ app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({extended: false}));
 app.use(cors());
 
-
+app.use((req, res, next) => {
+    console.log(`${req.method} ${req.originalUrl}`);
+    next();
+});
 /** Routes  */
 
 app.use("/dashboard", dashboardRoutes)
@@ -37,6 +40,7 @@ app.use("/expenses", expensesRoutes);
 app.use("/sales", salesRoutes);
 app.use("/credits", creditRoutes);
 app.use("/installments", installmentsRoutes);
+
 
 
 /** Server */
