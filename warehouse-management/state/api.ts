@@ -38,8 +38,8 @@ export const api = createApi({
                 console.log("RTK Query mutation triggered", NewProduct);
         
                 return {
-                    url: "/products/update",
-                    method: "POST",
+                    url: "/products",
+                    method: "PATCH",
                     body: NewProduct
                 };
             },

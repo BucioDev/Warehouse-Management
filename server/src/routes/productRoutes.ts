@@ -5,7 +5,7 @@ const router = Router();
 
 router.get("/", getProducts);
 router.post("/", createProduct);
-router.post("/update", updateProduct);
+router.patch("/", updateProduct);
 
 
 export default router
