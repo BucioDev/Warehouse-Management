@@ -33,9 +33,19 @@ export default function InventoryPage(){
     }
 
     const handleUpdateProduct = async (productData: ProductFormData) => {
-        console.log("Update function executed on product page");
-        await updateProduct(productData);
-    }
+        console.log("1. Update function executed on product page");
+        console.log("2. Product data:", productData);
+    
+        try {
+            console.log("3. Calling RTK Query");
+    
+            const result = await updateProduct(productData).unwrap();
+    
+            console.log("4. Update successful:", result);
+        } catch (error) {
+            console.error("5. Update failed:", error);
+        }
+    };
 
 
     const columns: GridColDef[] = [

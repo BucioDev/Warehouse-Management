@@ -34,11 +34,15 @@ export const api = createApi({
             invalidatesTags: ["Products"]
         }),
         updateProduct: build.mutation<Product, NewProduct>({
-            query: (NewProduct) => ({
-                url:"/products/update",
-                method:"POST",
-                body: NewProduct
-            }),
+            query: (NewProduct) => {
+                console.log("RTK Query mutation triggered", NewProduct);
+        
+                return {
+                    url: "/products/update",
+                    method: "POST",
+                    body: NewProduct
+                };
+            },
             invalidatesTags: ["Products"]
         }),
         getEntrys: build.query<Entry[], string | void>({
