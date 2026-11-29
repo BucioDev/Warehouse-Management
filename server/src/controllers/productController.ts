@@ -7,7 +7,7 @@ export const getProducts = async (req:Request, res:Response): Promise<void> => {
         const search = req.query.search?.toString();
         const products = await prisma.products.findMany({
             where:{
-                name:{
+                id:{
                     contains:search
                 },
             },
@@ -36,5 +36,26 @@ export const createProduct = async (req: Request, res: Response):Promise<void> =
         
     } catch (err) {
         res.status(500).json({message:"Error creating product"})
+    }
+}
+
+export const updateProduct = async (req: Request, res: Response):Promise<void> => {
+    try{
+        const {id, name, price, stock } = req.body;
+        const product = await prisma.products.update({
+            where:{
+                id
+            },
+            data:{
+                name,
+                price,
+                stock
+            }
+        });
+        res.status(201).json(product)
+
+    }catch (err) {
+        res.status(500).json({message:"Error updating product"})
+        console.log(err);
     }
 }

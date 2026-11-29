@@ -21,6 +21,18 @@ const columns: GridColDef[] = [
         width: 150,
         type: "number",
       },
+      {
+        field: "createdAt",
+        headerName: "Fecha de la Salida",
+        width: 200,
+        valueFormatter: (value) => {
+            return new Date(value).toLocaleDateString("es-MX", {
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+            });
+        },
+    },
 ]
 
 type ExitFormData = {

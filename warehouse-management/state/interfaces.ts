@@ -41,6 +41,7 @@ export interface NewProduct {
 }
 
 
+
 export interface Entry {
     id: string;
     productId: string;

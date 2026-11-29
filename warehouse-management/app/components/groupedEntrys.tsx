@@ -30,12 +30,12 @@ export default function GroupedEntrys(){
                     <div key={entry.productId }className="border shadow rounded-md p-4 bg-[#D8DBE2] max-w-full w-full mx-auto">
                         <div className="flex flex-col items-center">
                             <h3 className="text-xl text-gray-900 font-bold">{entry.product?.name}</h3>
-                            <p className="text-gray-800 text-lg font-medium">Precio Medio:{entry._avg.buyPrice}</p>
+                            <p className="text-gray-800 text-lg font-medium">Precio Medio:${entry._avg.buyPrice}</p>
                             <div className="text-lg text-gray-800 font-medium mt-1">
                                 Cantidad total Recibida: {entry._sum.quantity}
                             </div>
                             <div className="text-lg text-gray-800 font-medium mt-1">
-                                Gasto total: {entry._sum.totalPrice}
+                                Gasto total: ${entry._sum.totalPrice}
                             </div>
                         </div>
                     </div>

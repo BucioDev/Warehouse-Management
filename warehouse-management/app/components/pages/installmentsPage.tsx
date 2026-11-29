@@ -11,6 +11,7 @@ const columns: GridColDef[] = [
         field: "amount",
         headerName: "Cantidad Pagada",
         width: 150,
+        valueGetter: (value, row) => `$${row.amount}`,
       },
       {
         field: "createdAt",
@@ -81,13 +82,13 @@ export default function InstallmentsPage({id}:installmentPageProps){
                   {credit.name}
                 </h3>
                 <h3 className="text-lg text-gray-900 font-semibold">
-                Credito Total: {credit.totalDebt.toFixed(2)}
+                Credito Total: ${credit.totalDebt.toFixed(2)}
                 </h3>
                 <h3 className="text-lg text-green-500 font-semibold">
-                Deauda pagada: {credit.debtPaid.toFixed(2)}
+                Deauda pagada: ${credit.debtPaid.toFixed(2)}
                 </h3>
                 <h3 className="text-lg text-red-500 font-semibold">
-                Deauda Pendiente: {credit.remainingDebt.toFixed(2)}
+                Deauda Pendiente: ${credit.remainingDebt.toFixed(2)}
                 </h3>
                 <h3 className="text-lg text-gray-900 font-semibold">
                   Periodo entre pagos: {credit.periods}

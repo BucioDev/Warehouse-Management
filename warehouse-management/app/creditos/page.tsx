@@ -61,18 +61,21 @@ const columns: GridColDef[] = [
         headerName: "Deuda total",
         width: 150,
         type: "number",
+        valueGetter: (value, row) => `$${row.totalDebt}`,
       },
       {
         field: "debtPaid",
         headerName: "Deuda pagada",
         width: 150,
         type: "number",
+        valueGetter: (value, row) => `$${row.debtPaid}`,
       },
       {
         field: "remainingDebt",
         headerName: "Deuda Faltante a pagar",
         width: 150,
         type: "number",
+        valueGetter: (value, row) => `$${row.remainingDebt}`,
       },
       {
         field: "periods",

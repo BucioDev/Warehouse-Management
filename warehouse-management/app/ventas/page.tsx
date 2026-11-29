@@ -33,7 +33,20 @@ const columns: GridColDef[] = [
         headerName: "Precio de Compra total",
         width: 150,
         type: "number",
+        valueGetter: (value, row) => `$${row.totalAmount}`,
       },
+      {
+        field: "CreatedAt",
+        headerName: "Fecha de la Venta",
+        width: 200,
+        valueFormatter: (value) => {
+            return new Date(value).toLocaleDateString("es-MX", {
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+            });
+        },
+    },
 ]
 
 type SaleFormData = {

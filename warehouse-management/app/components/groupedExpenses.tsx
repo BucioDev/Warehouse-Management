@@ -31,7 +31,7 @@ export default function GroupedExpenses(){
                         <div className="flex flex-col items-center">
                             <h3 className="text-xl text-gray-900 font-bold">{expense.category}</h3>
                             <div className="text-lg text-gray-800 font-medium mt-1">
-                                Cantidad total Gastada: {expense._sum.amount}
+                                Cantidad total Gastada: ${expense._sum.amount}
                             </div>
                         </div>
                     </div>

@@ -33,6 +33,14 @@ export const api = createApi({
             }),
             invalidatesTags: ["Products"]
         }),
+        updateProduct: build.mutation<Product, NewProduct>({
+            query: (NewProduct) => ({
+                url:"/products/update",
+                method:"POST",
+                body: NewProduct
+            }),
+            invalidatesTags: ["Products"]
+        }),
         getEntrys: build.query<Entry[], string | void>({
             query: () => ({
                 url:"/entrys",
@@ -173,7 +181,7 @@ export const api = createApi({
 });
 
 export const { useGetDashboardMetricsQuery,
-    useGetProductsQuery, useCreateProductMutation, 
+    useGetProductsQuery, useCreateProductMutation, useUpdateProductMutation,
     useGetEntrysQuery, useCreateEntryMutation, useGetGroupedEntrysQuery,
     useGetExitsQuery, useCreateExitMutation, useGetGroupedExitsQuery,
     useGetExpensesQuery, useCreateExpenseMutation, useGetGroupedExpenseQuery,

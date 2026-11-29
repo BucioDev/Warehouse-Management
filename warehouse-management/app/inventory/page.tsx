@@ -1,29 +1,14 @@
 "use client"
 
-import { useCreateProductMutation, useGetProductsQuery } from "@/state/api"
+import { useCreateProductMutation, useGetProductsQuery, useUpdateProductMutation } from "@/state/api"
 import Header from "../components/Header";
 import { DataGrid, GridColDef } from '@mui/x-data-grid';
 import { useState } from "react";
 import { PlusCircleIcon } from "lucide-react";
 import CreateProductModalForm from "../components/Forms/CreateProductModalForm";
+import UpdateProductModalForm from "../components/Forms/UpdateProductModalForm";
 
-const columns: GridColDef[] = [
-    { field: "id", headerName: "Codigo", width: 150 },
-    { field: "name", headerName: "Nombre de Producto", width: 200 },
-    {
-      field: "price",
-      headerName: "Precio",
-      width: 150,
-      type: "number",
-      valueGetter: (value, row) => `$${row.price}`,
-    },
-    {
-      field: "stock",
-      headerName: "Cantidad en stock",
-      width: 150,
-      type: "number",
-    },
-  ];
+
 
   type ProductFormData = {
     id: string;
@@ -37,12 +22,53 @@ export default function InventoryPage(){
     
     const { data: products, isError, isLoading } = useGetProductsQuery();
     const [isModalOpen, setIsModalOpen] = useState(false);
+    const [isUpdateModalOpen, setIsUpdateModalOpen] = useState(false);
+    const [selectedId, setSelectedId] = useState<string | null>(null);
 
     const [createProduct] = useCreateProductMutation();
+    const [updateProduct] = useUpdateProductMutation();
 
     const handleCreateProduct = async (productData: ProductFormData) => {
         await createProduct(productData);
     }
+
+    const handleUpdateProduct = async (productData: ProductFormData) => {
+        await updateProduct(productData);
+    }
+
+
+    const columns: GridColDef[] = [
+        { field: "id", headerName: "Codigo", width: 150 },
+        { field: "name", headerName: "Nombre de Producto", width: 200 },
+        {
+          field: "price",
+          headerName: "Precio",
+          width: 150,
+          type: "number",
+          valueGetter: (value, row) => `$${row.price}`,
+        },
+        {
+          field: "stock",
+          headerName: "Cantidad en stock",
+          width: 150,
+          type: "number",
+        },
+        {
+            field: "updateProduct",
+            headerName: "Actualizar producto",
+            width: 200,
+            sortable: false,
+            filterable: false,
+            renderCell: (params) => (
+                <button onClick={() => {
+                    setSelectedId(params.row.id);
+                    setIsUpdateModalOpen(true);
+                }} className="bg-blue-500 hover:bg-blue-700 text-white px-3 py-1 rounded">
+                Actualizar producto
+                </button>
+            )
+          },
+      ];
 
     if (isLoading) {
         return <div className="py-4">Cargando...</div>
@@ -80,6 +106,22 @@ export default function InventoryPage(){
         <CreateProductModalForm  isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         onCreate={handleCreateProduct}/>
+
+
+{selectedId && (
+            <>
+                <UpdateProductModalForm
+                    id={selectedId}
+                    isOpen={isUpdateModalOpen}
+                    onClose={() => {
+                        setIsUpdateModalOpen(false);
+                        setSelectedId(null);
+                    }}
+                    onCreate={handleUpdateProduct}
+                />
+                </>
+            )}
+
         
         </div>
     )

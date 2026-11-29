@@ -19,7 +19,20 @@ const columns: GridColDef[] = [
         headerName: "Cantidad",
         width: 150,
         type: "number",
+        valueGetter:(value, row) => `$${row.amount}`,
       },
+      {
+        field: "createdAt",
+        headerName: "Fecha del gasto",
+        width: 200,
+        valueFormatter: (value) => {
+            return new Date(value).toLocaleDateString("es-MX", {
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+            });
+        },
+    },
 ]
 
 type ExpenseFormData = {
